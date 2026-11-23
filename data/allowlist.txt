@@ -1,0 +1,74 @@
+# Words that must NEVER be masked, whatever the matcher thinks.
+#
+# This is a SAFETY NET, not the primary defence. Whole-token matching already
+# makes the classic Scunthorpe failures impossible: "class" is not "ass",
+# "cockpit" is not "cock", "analysis" is not "anal". Those words are listed
+# here anyway so the test suite can assert them explicitly — the brief asks
+# us to show benign words survive, and an assertion is better evidence than
+# an argument.
+#
+# The entries that genuinely earn their place are the ones where NORMALISATION
+# could collapse a benign token into a lexicon entry, and the proper nouns.
+
+# classic substring false positives (safe by construction, asserted anyway)
+class
+classic
+classical
+bass
+pass
+passed
+passage
+assess
+assessment
+assume
+assumption
+assassin
+assassination
+assist
+assistant
+associate
+association
+asset
+assets
+assign
+assignment
+cockpit
+cocktail
+peacock
+shuttlecock
+analysis
+analyse
+analyze
+analyst
+therapist
+therapists
+dickens
+dickinson
+shiitake
+butter
+button
+mass
+massive
+compass
+hello
+shell
+sheet
+sheets
+skit
+spit
+suit
+clerk
+canal
+cannot
+
+# place names and surnames
+scunthorpe
+penistone
+lightwater
+cockburn
+cockermouth
+sussex
+middlesex
+essex
+arsenal
+matsushita

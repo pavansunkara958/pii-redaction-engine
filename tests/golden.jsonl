@@ -1,0 +1,48 @@
+{"id":"G01","group":"brief","text":"On Tuesday, a user (PAN: ABCDE1234F, Aadhaar: 4567 8901 2345) emailed support from rahul.s@acmecorp.com or called +1-555-867-5309 regarding a massive fuck up in the billing portal. They also pasted a US SSN 987-65-4321 by mistake. What utter bullshit!","expected":"On Tuesday, a user (PAN: [PAN], Aadhaar: [AADHAAR]) emailed support from [EMAIL] or called [PHONE] regarding a massive f**k up in the billing portal. They also pasted a US SSN [SSN] by mistake. What utter b******t!","categories":["PAN","AADHAAR","EMAIL","PHONE","PROFANITY","SSN","PROFANITY"]}
+{"id":"G02","group":"profanity","text":"fuck","expected":"f**k","categories":["PROFANITY"]}
+{"id":"G03","group":"profanity","text":"bullshit","expected":"b******t","categories":["PROFANITY"]}
+{"id":"G04","group":"profanity","text":"sh!t","expected":"s**t","categories":["PROFANITY"]}
+{"id":"G05","group":"profanity","text":"what the f*ck is this","expected":"what the f**k is this","categories":["PROFANITY"]}
+{"id":"G06","group":"profanity","text":"fuuuuck off","expected":"f*****k off","categories":["PROFANITY"]}
+{"id":"G07","group":"profanity","text":"a$$hole behaviour","expected":"a*****e behaviour","categories":["PROFANITY"]}
+{"id":"G08","group":"profanity","text":"total f.u.c.k up","expected":"total f*****k up","categories":["PROFANITY"]}
+{"id":"G09","group":"profanity","text":"that is f u c k ing stupid","expected":"that is f*****k ing stupid","categories":["PROFANITY"]}
+{"id":"G10","group":"profanity","text":"What utter BULLSHIT!","expected":"What utter B******T!","categories":["PROFANITY"]}
+{"id":"G11","group":"profanity","text":"sh1t happens","expected":"s**t happens","categories":["PROFANITY"]}
+{"id":"G12","group":"profanity","text":"you motherfucker","expected":"you m**********r","categories":["PROFANITY"]}
+{"id":"G13","group":"profanity","text":"b!tch please","expected":"b***h please","categories":["PROFANITY"]}
+{"id":"G14","group":"profanity","text":"s h i t show","expected":"s*****t show","categories":["PROFANITY"]}
+{"id":"G15","group":"identifier","text":"Email me at rahul.s@acmecorp.com today","expected":"Email me at [EMAIL] today","categories":["EMAIL"]}
+{"id":"G16","group":"identifier","text":"Write to bob.smith+tag@sub.example.co.uk","expected":"Write to [EMAIL]","categories":["EMAIL"]}
+{"id":"G17","group":"identifier","text":"called +1-555-867-5309 yesterday","expected":"called [PHONE] yesterday","categories":["PHONE"]}
+{"id":"G18","group":"identifier","text":"ring +44 20 7946 0958 after six","expected":"ring [PHONE] after six","categories":["PHONE"]}
+{"id":"G19","group":"identifier","text":"phone (555) 234-5678 now","expected":"phone [PHONE] now","categories":["PHONE"]}
+{"id":"G20","group":"identifier","text":"server at 192.168.1.14 is down","expected":"server at [IP_ADDRESS] is down","categories":["IP_ADDRESS"]}
+{"id":"G21","group":"identifier","text":"card 4111 1111 1111 1111 declined","expected":"card [CREDIT_CARD] declined","categories":["CREDIT_CARD"]}
+{"id":"G22","group":"identifier","text":"Amex 378282246310005 on file","expected":"Amex [CREDIT_CARD] on file","categories":["CREDIT_CARD"]}
+{"id":"G23","group":"identifier","text":"Aadhaar 2234 5678 9002 verified","expected":"Aadhaar [AADHAAR] verified","categories":["AADHAAR"]}
+{"id":"G24","group":"identifier","text":"his SSN is 123-45-6789 exactly","expected":"his SSN is [SSN] exactly","categories":["SSN"]}
+{"id":"G25","group":"identifier","text":"PAN ABCPE1234F registered","expected":"PAN [PAN] registered","categories":["PAN"]}
+{"id":"G26","group":"identifier","text":"passport J8369854 expires soon","expected":"passport [ID] expires soon","categories":["ID"]}
+{"id":"G27","group":"negative","text":"a class of bass players","expected":"a class of bass players","categories":[]}
+{"id":"G28","group":"negative","text":"the assassin in the cockpit","expected":"the assassin in the cockpit","categories":[]}
+{"id":"G29","group":"negative","text":"Scunthorpe analysis by the therapist","expected":"Scunthorpe analysis by the therapist","categories":[]}
+{"id":"G30","group":"negative","text":"shiitake mushrooms and shellfish","expected":"shiitake mushrooms and shellfish","categories":[]}
+{"id":"G31","group":"negative","text":"he assumed the assets would pass","expected":"he assumed the assets would pass","categories":[]}
+{"id":"G32","group":"negative","text":"Cockburn travelled through Essex and Middlesex","expected":"Cockburn travelled through Essex and Middlesex","categories":[]}
+{"id":"G33","group":"negative","text":"order reference 1234 5678 9012 shipped","expected":"order reference 1234 5678 9012 shipped","categories":[]}
+{"id":"G34","group":"negative","text":"ref J8369854 was dispatched","expected":"ref J8369854 was dispatched","categories":[]}
+{"id":"G35","group":"negative","text":"upgraded to v1.2.3.4 last night","expected":"upgraded to v1.2.3.4 last night","categories":[]}
+{"id":"G36","group":"negative","text":"999.999.999.999 is not an address","expected":"999.999.999.999 is not an address","categories":[]}
+{"id":"G37","group":"negative","text":"invoice 1234567812345678 was paid","expected":"invoice 1234567812345678 was paid","categories":[]}
+{"id":"G38","group":"negative","text":"SSN 000-12-3456 is not issued","expected":"SSN 000-12-3456 is not issued","categories":[]}
+{"id":"G39","group":"negative","text":"product code ABCDE1234F in the catalogue","expected":"product code ABCDE1234F in the catalogue","categories":[]}
+{"id":"G40","group":"negative","text":"what the hell, damn this crap","expected":"what the hell, damn this crap","categories":[]}
+{"id":"G41","group":"negative","text":"J. R. R. Tolkien wrote that","expected":"J. R. R. Tolkien wrote that","categories":[]}
+{"id":"G42","group":"negative","text":"I am s a d about it","expected":"I am s a d about it","categories":[]}
+{"id":"G43","group":"mixed","text":"Call +1-555-867-5309 or mail a@b.com about the f*cking card 4111 1111 1111 1111","expected":"Call [PHONE] or mail [EMAIL] about the f*****g card [CREDIT_CARD]","categories":["PHONE","EMAIL","PROFANITY","CREDIT_CARD"]}
+{"id":"G44","group":"mixed","text":"write to assassin.fuck@example.com now","expected":"write to [EMAIL] now","categories":["EMAIL"]}
+{"id":"G45","group":"robust","text":"","expected":"","categories":[]}
+{"id":"G46","group":"robust","text":"The quick brown fox jumps over the lazy dog.","expected":"The quick brown fox jumps over the lazy dog.","categories":[]}
+{"id":"G47","group":"robust","text":"naive cafe resume with emoji","expected":"naive cafe resume with emoji","categories":[]}
+{"id":"G48","group":"robust","text":"line one\nline two with fuck\nline three","expected":"line one\nline two with f**k\nline three","categories":["PROFANITY"]}

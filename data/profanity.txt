@@ -1,0 +1,84 @@
+# Profanity lexicon for the redaction engine.
+# Format:  word<TAB>tier        tier = mild | strong | slur
+#
+# Entries are base forms only. Obfuscations (sh!t, f*ck, fuuuck, f u c k) are
+# handled by engine/normalize.py at match time, NOT by listing variants here.
+# Listing variants is a losing game: the attacker has infinitely many and you
+# have a text file.
+#
+# Matching is WHOLE-TOKEN. "ass" here can never mask "class", "bass" or
+# "assassin" — see docs/METHODOLOGY.md.
+#
+# The slur tier below is deliberately short. A production deployment should
+# source it from a maintained list (e.g. an internal trust-and-safety
+# registry) rather than a hand-written file that goes stale — the mechanism is
+# what this project demonstrates, not the completeness of the vocabulary.
+
+# --- strong 
+fuck	strong
+fucker	strong
+fucking	strong
+fucked	strong
+motherfucker	strong
+shit	strong
+shitty	strong
+bullshit	strong
+horseshit	strong
+bullshitting	strong
+cunt	strong
+bitch	strong
+bitches	strong
+bastard	strong
+asshole	strong
+arsehole	strong
+dickhead	strong
+prick	strong
+twat	strong
+wanker	strong
+piss	strong
+pissed	strong
+cock	strong
+dick	strong
+slut	strong
+whore	strong
+douchebag	strong
+jackass	strong
+dumbass	strong
+nutsack	strong
+bollocks	strong
+shithead	strong
+fuckwit	strong
+clusterfuck	strong
+
+# --- mild (off by default)
+damn	mild
+damned	mild
+goddamn	mild
+hell	mild
+crap	mild
+crappy	mild
+bloody	mild
+bugger	mild
+arse	mild
+ass	mild
+sod	mild
+git	mild
+tosser	mild
+wtf	mild
+
+# --- slur (always on; cannot be disabled) 
+retard	slur
+retarded	slur
+spastic	slur
+faggot	slur
+fag	slur
+tranny	slur
+nigger	slur
+nigga	slur
+chink	slur
+spic	slur
+wetback	slur
+kike	slur
+gook	slur
+paki	slur
+coon	slur

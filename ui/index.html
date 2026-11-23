@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline Redaction Engine</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--line:#272c36;--ink:#e8eaee;--dim:#9aa3b2;
+        --accent:#6ea8fe;--good:#5bc48a;--warn:#e8b457;--bad:#e2686a;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;
+         align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-size:18px;margin:0;letter-spacing:-.01em}
+  .badge{font-size:11px;color:var(--good);border:1px solid #24452f;border-radius:999px;
+         padding:2px 9px}
+  .badge.net{color:var(--dim);border-color:var(--line)}
+  main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 24px;
+       align-items:start}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+        padding:14px}
+  .pane h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+           color:var(--dim);margin:0 0 10px;font-weight:700}
+  textarea{width:100%;min-height:260px;background:#0c0e13;color:var(--ink);
+           border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical;
+           font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .out{min-height:260px;background:#0c0e13;border:1px solid var(--line);
+       border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;
+       font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .tag{color:var(--accent);font-weight:700}
+  .msk{color:var(--warn);font-weight:700}
+  .controls{display:flex;gap:16px;flex-wrap:wrap;align-items:center;
+            padding:0 24px 8px;color:var(--dim);font-size:13px}
+  label{display:flex;align-items:center;gap:6px;cursor:pointer}
+  button{background:var(--accent);color:#0b1020;border:0;border-radius:8px;
+         padding:8px 16px;font-weight:700;cursor:pointer;font-size:14px}
+  button.ghost{background:transparent;color:var(--dim);border:1px solid var(--line)}
+  .stats{display:flex;gap:18px;flex-wrap:wrap;padding:4px 24px 16px;font-size:13px;
+         color:var(--dim)}
+  .stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .lat.ok{color:var(--good)} .lat.slow{color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);
+        vertical-align:top}
+  th{color:var(--dim);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+  td.cat{color:var(--accent);font-weight:600;white-space:nowrap}
+  td.note{color:var(--dim)}
+  code{background:#0c0e13;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Offline Redaction Engine</h1>
+  <span class="badge">no model · no network</span>
+  <span class="badge net" id="net">loopback only</span>
+</header>
+
+<div class="controls">
+  <button id="run">Redact</button>
+  <button class="ghost" id="sample">Load sample</button>
+  <label><input type="checkbox" id="mild"> mask mild profanity</label>
+  <label><input type="checkbox" id="strict"> strict validation</label>
+  <label><input type="checkbox" id="nopro"> identifiers only</label>
+  <label><input type="checkbox" id="live" checked> live</label>
+</div>
+
+<div class="stats">
+  <span>latency <b class="lat ok" id="lat">—</b></span>
+  <span>budget <b>1000 ms</b></span>
+  <span>words <b id="words">0</b></span>
+  <span>detections <b id="count">0</b></span>
+</div>
+
+<main>
+  <div class="pane">
+    <h2>Input</h2>
+    <textarea id="in" placeholder="Paste text here…"></textarea>
+  </div>
+  <div class="pane">
+    <h2>Redacted</h2>
+    <div class="out" id="out"></div>
+  </div>
+  <div class="pane" style="grid-column:1/-1">
+    <h2>Detections</h2>
+    <table id="tbl">
+      <thead><tr><th>Category</th><th>Matched</th><th>Replaced with</th>
+                 <th>Confidence</th><th>Why</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+const SAMPLE = `On Tuesday, a user (PAN: ABCDE1234F, Aadhaar: 4567 8901 2345) emailed support from rahul.s@acmecorp.com or called +1-555-867-5309 regarding a massive fuck up in the billing portal. They also pasted a US SSN 987-65-4321 by mistake. What utter bullshit!
+
+Follow-up: card 4111 1111 1111 1111 was declined, server 192.168.1.14 timed out, and the passport J8369854 scan is attached. Honestly this is sh!t and the whole f u c k ing process is b*llsh*t.
+
+Please do not redact: a class of bass players, an assassin in the cockpit, Scunthorpe analysis, the therapist assumed, shiitake mushrooms, order ref J8369854, version v1.2.3.4, order number 1234 5678 9012.`;
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function paint(text){
+  // highlight [TAG] replacements and asterisk masks
+  return esc(text)
+    .replace(/\[[A-Z_]+\]/g, m => `<span class="tag">${m}</span>`)
+    .replace(/\w\*{1,}\w/g, m => `<span class="msk">${m}</span>`);
+}
+
+async function run(){
+  const text = $('in').value;
+  $('words').textContent = (text.trim().match(/\S+/g) || []).length;
+  const t0 = performance.now();
+  const res = await fetch('/api/redact', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({text, mild:$('mild').checked,
+                          strict:$('strict').checked,
+                          no_profanity:$('nopro').checked})
+  });
+  const data = await res.json();
+  const roundTrip = performance.now() - t0;
+
+  $('out').innerHTML = paint(data.redacted);
+  const ms = data.elapsed_ms;
+  const lat = $('lat');
+  lat.textContent = ms.toFixed(2) + ' ms';
+  lat.className = 'lat ' + (ms < 1000 ? 'ok' : 'slow');
+  lat.title = `engine ${ms.toFixed(2)} ms · round trip ${roundTrip.toFixed(1)} ms`;
+  $('count').textContent = data.spans.length;
+
+  const body = $('tbl').querySelector('tbody');
+  body.innerHTML = data.spans.map(s => {
+    const repl = s.category === 'PROFANITY'
+      ? s.text[0] + '*'.repeat(Math.max(0, s.text.length - 2)) + s.text.slice(-1)
+      : '[' + s.category + ']';
+    return `<tr><td class="cat">${esc(s.category)}</td>
+      <td><code>${esc(s.text)}</code></td>
+      <td><code>${esc(repl)}</code></td>
+      <td>${s.confidence}</td>
+      <td class="note">${esc(s.note)}</td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="note">nothing detected</td></tr>';
+}
+
+let timer;
+$('in').addEventListener('input', () => {
+  if (!$('live').checked) return;
+  clearTimeout(timer); timer = setTimeout(run, 120);
+});
+$('run').addEventListener('click', run);
+['mild','strict','nopro'].forEach(id => $(id).addEventListener('change', run));
+$('sample').addEventListener('click', () => { $('in').value = SAMPLE; run(); });
+
+$('in').value = SAMPLE;
+run();
+</script>
+</body>
+</html>
