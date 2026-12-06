@@ -14,7 +14,7 @@ echo "call +1-555-867-5309 about this fuck up" | python3 redact.py
 # -> call [PHONE] about this f**k up
 
 python3 redact.py --serve          # local UI at http://127.0.0.1:8711
-python3 tests/self_test.py         # 122 checks
+python3 tests/self_test.py         # 148 checks
 python3 tests/evaluate.py          # 48 golden cases
 python3 tests/benchmark.py         # latency
 ```
@@ -142,7 +142,7 @@ constraint holds.
 It calls back into the same Python engine rather than reimplementing the
 rules in JavaScript: **one engine, one test suite, no chance of the two
 drifting apart.** A second implementation in the browser would need its own
-122 tests to be trustworthy.
+148 tests to be trustworthy.
 
 ---
 

@@ -184,6 +184,10 @@ for text, why in NEG:
 
 section("identifiers — context gating")
 check("passport WITH cue is redacted", "[ID]" in out("passport J8369854"))
+for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+    check(f"passport letter {letter} accepted",
+          "[ID]" in out(f"passport {letter}1234567"),
+          out(f"passport {letter}1234567"))
 check("same string WITHOUT cue is not", out("ref J8369854") == "ref J8369854")
 check("compact SSN needs a cue", out("number 123456789 here") == "number 123456789 here")
 check("compact SSN with cue is caught", "[SSN]" in out("SSN 123456789"))
