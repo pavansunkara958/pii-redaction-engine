@@ -24,7 +24,7 @@ python3 tests/benchmark.py         # latency
 | No LLM at runtime | **none** — regex, checksums, hash lookups |
 | 100% offline | **no sockets opened**; `--serve` binds loopback only |
 | < 1 s for ~500 words | **3.5 ms p50**, 185× under budget |
-| Component tests | **122 / 122** |
+| Component tests | **148 / 148** |
 | Golden set, exact output match | **48 / 48** |
 | Precision / recall | **100% / 100%** |
 | Benign inputs left unchanged | **16 / 16** |

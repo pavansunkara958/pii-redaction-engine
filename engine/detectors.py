@@ -186,7 +186,7 @@ def detect_pan(text: str, strict: bool = False) -> list[Span]:
 # positives and an unlabelled passport number is rare in prose.
 PASSPORT_RE = re.compile(
     r"(?<![A-Za-z0-9])("
-    r"[A-PR-WYa-pr-wy][0-9]{7}"        # India (I, O, Q, X, Z unused)
+    r"[A-Za-z][0-9]{7}"                # India and many others: letter + 7
     r"|[A-Za-z]{2}[0-9]{7}"            # several EU formats
     r"|[0-9]{9}"                       # US book number
     r")(?![A-Za-z0-9])"
